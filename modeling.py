@@ -5,6 +5,16 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
 
 
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+    classification_report
+)
+
+
 connection = sqlite3.connect('voter_participation.db')
 
 
@@ -126,23 +136,21 @@ logistic_model.fit(X_train_processed, y_train)
 #pred
 y_pred = logistic_model.predict(X_test_processed)
 
-print("\nLogistic Regression Model:")
+y_pred = logistic_model.predict(X_test_processed)
 
-
-
-
-
-
-
-
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    confusion_matrix,
-    classification_report
+log_nonvoter_recall = recall_score(
+    y_test, y_pred, pos_label=0
 )
+
+
+
+
+
+
+
+
+
+
 
 #accurayc, precision, recall, f1
 accuracy = accuracy_score(y_test, y_pred)
@@ -155,6 +163,7 @@ print("\nLogistic Regression Evaluation Results:")
 print("Accuracy:", accuracy)
 print("Precision:", precision)
 print("Recall:", recall)
+print("Non-Voter Recall:", log_nonvoter_recall)
 print("F1-Score:", f1)
 
 
@@ -176,6 +185,12 @@ tree_model.fit(X_train_processed, y_train)
 #pred
 tree_pred = tree_model.predict(X_test_processed)
 
+tree_nonvoter_recall = recall_score(
+    y_test, tree_pred, pos_label=0
+)
+
+
+
 
 
 #everything at the end metrics
@@ -189,6 +204,7 @@ print("\nDecision Tree Evaluation Results:")
 print("Accuracy:", tree_accuracy)
 print("Precision:", tree_precision)
 print("Recall:", tree_recall)
+print("Non-Voter Recall:", tree_nonvoter_recall)
 print("F1-Score:", tree_f1)
 
 

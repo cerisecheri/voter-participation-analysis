@@ -138,6 +138,7 @@ database_df.insert(
 )
 
 # Create the Respondents table
+
 respondents_df = database_df[
     [
         'respondent_id',
@@ -159,6 +160,7 @@ respondents_df.to_sql(
 )
 
 # Create the Participation table
+
 participation_df = database_df[
     ['respondent_id', 'voted']
 ]

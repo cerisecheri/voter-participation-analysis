@@ -151,7 +151,7 @@ recall = recall_score(y_test, y_pred)
 f1 = f1_score(y_test, y_pred)
 
 
-print("\nLogistic Regression Results:")
+print("\nLogistic Regression Evaluation Results:")
 print("Accuracy:", accuracy)
 print("Precision:", precision)
 print("Recall:", recall)
@@ -185,7 +185,7 @@ tree_recall = recall_score(y_test, tree_pred)
 tree_f1 = f1_score(y_test, tree_pred)
 
 
-print("\nDecision Tree Results:")
+print("\nDecision Tree Evaluation Results:")
 print("Accuracy:", tree_accuracy)
 print("Precision:", tree_precision)
 print("Recall:", tree_recall)

@@ -27,6 +27,12 @@ Make sure Python 3 is installed.
 Install the required libraries by running:
 python3 -m pip install pandas matplotlib scikit-learn
 
+## 4. Folder Structure 
+Voter-Participation-Analysis : main folder --> holds main.py, visualizations.py, modeling.py, voter_participation.db
+data : folder inside main folder --> holds nov24pub.csv
+
+
+
 ## 4. Run the Scripts
 Open a terminal in the main project directory and run the following scripts in order:
 1. main.py: python3 main.py

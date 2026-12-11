@@ -32,8 +32,7 @@ Voter-Participation-Analysis : main folder --> holds main.py, visualizations.py,
 data : folder inside main folder --> holds nov24pub.csv
 
 
-
-## 4. Run the Scripts
+## 5. Run the Scripts
 Open a terminal in the main project directory and run the following scripts in order:
 1. main.py: python3 main.py
 This loads and processes the CSV dataset and creates the SQLite database (voter_participation.db).
@@ -42,7 +41,7 @@ This executes SQL queries and displays the data visualizations.
 4. modeling.py: python3 modeling.py
 This retrieves the data from the SQLite database, trains the models, and shows their evaluation results and subgroup analyses.
 
-## 5. Notes
+## 6. Notes
 - CSV file must be located inside the data folder
 - Make sure to run main.py first. All other files depend on this one to set up the process.  
 
